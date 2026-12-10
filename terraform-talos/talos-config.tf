@@ -7,6 +7,8 @@ resource "talos_image_factory_schematic" "pc" {
         officialExtensions = [
           "siderolabs/iscsi-tools",
           "siderolabs/util-linux-tools",
+          "siderolabs/i915",
+          "siderolabs/intel-ucode"
         ]
       }
     }
@@ -42,6 +44,8 @@ resource "talos_image_factory_schematic" "vm" {
           "siderolabs/iscsi-tools",
           "siderolabs/qemu-guest-agent",
           "siderolabs/util-linux-tools",
+          "siderolabs/i915",
+          "siderolabs/intel-ucode",
         ]
       }
     }
