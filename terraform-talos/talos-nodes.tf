@@ -62,8 +62,8 @@ resource "proxmox_download_file" "talos" {
   datastore_id = "local"
   content_type = "iso"
 
-  url       = "https://factory.talos.dev/image/${var.talos_factory_id}/v${var.talos_version}/nocloud-amd64-secureboot.iso"
-  file_name = "talos-v${var.talos_version}-nocloud-amd64-secureboot-${var.talos_factory_id}.iso"
+  url       = "https://factory.talos.dev/image/${talos_image_factory_schematic.vm.id}/v${var.talos_version}/nocloud-amd64-secureboot.iso"
+  file_name = "talos-v${var.talos_version}-nocloud-amd64-secureboot-${talos_image_factory_schematic.vm.id}.iso"
 
   overwrite_unmanaged = true
 }

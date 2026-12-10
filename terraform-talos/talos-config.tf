@@ -13,6 +13,41 @@ resource "talos_image_factory_schematic" "pc" {
   })
 }
 
+// Raspberry Pi schematic: same extensions as the pc schematic, plus the board overlay
+// that adds the RPi firmware and bootloader.
+resource "talos_image_factory_schematic" "rpi" {
+  schematic = yamlencode({
+    overlay = {
+      image = "siderolabs/sbc-raspberrypi"
+      name  = "rpi_generic"
+    }
+    customization = {
+      systemExtensions = {
+        officialExtensions = [
+          "siderolabs/iscsi-tools",
+          "siderolabs/util-linux-tools",
+        ]
+      }
+    }
+  })
+}
+
+// VM schematic: adds qemu-guest-agent on top of the bare-metal extensions, since VMs
+// run under a hypervisor that exposes the virtio-serial channel it needs.
+resource "talos_image_factory_schematic" "vm" {
+  schematic = yamlencode({
+    customization = {
+      systemExtensions = {
+        officialExtensions = [
+          "siderolabs/iscsi-tools",
+          "siderolabs/qemu-guest-agent",
+          "siderolabs/util-linux-tools",
+        ]
+      }
+    }
+  })
+}
+
 locals {
   // see https://www.talos.dev/v1.14/reference/configuration/document-map/ for the v1alpha1 -> config document migration
   vm_config_patch = [
@@ -20,7 +55,7 @@ locals {
       apiVersion = "v1alpha1"
       kind       = "UnattendedInstallConfig"
       installer = {
-        image = "factory.talos.dev/nocloud-installer-secureboot/${var.talos_factory_id}:v${var.talos_version}"
+        image = "factory.talos.dev/nocloud-installer-secureboot/${talos_image_factory_schematic.vm.id}:v${var.talos_version}"
       }
       provisioning = {
         diskSelector = {
@@ -32,7 +67,7 @@ locals {
       apiVersion = "v1alpha1"
       kind       = "KubeNodeConfig"
       annotations = {
-        "tuppr.home-operations.com/schematic" = var.talos_factory_id
+        "tuppr.home-operations.com/schematic" = talos_image_factory_schematic.vm.id
       }
     },
   ]
@@ -41,7 +76,7 @@ locals {
       apiVersion = "v1alpha1"
       kind       = "UnattendedInstallConfig"
       installer = {
-        image = "factory.talos.dev/metal-installer/${var.talos_rpi_factory_id}:v${var.talos_version}"
+        image = "factory.talos.dev/metal-installer/${talos_image_factory_schematic.rpi.id}:v${var.talos_version}"
       }
       provisioning = {
         diskSelector = {
@@ -53,7 +88,7 @@ locals {
       apiVersion = "v1alpha1"
       kind       = "KubeNodeConfig"
       annotations = {
-        "tuppr.home-operations.com/schematic" = var.talos_rpi_factory_id
+        "tuppr.home-operations.com/schematic" = talos_image_factory_schematic.rpi.id
       }
     },
   ]

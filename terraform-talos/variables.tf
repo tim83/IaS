@@ -20,16 +20,6 @@ variable "talos_version" {
   }
 }
 
-variable "talos_factory_id" {
-  type    = string
-  default = "88d1f7a5c4f1d3aba7df787c448c1d3d008ed29cfb34af53fa0df4336a56040b"
-}
-
-variable "talos_rpi_factory_id" {
-  type    = string
-  default = "f8a903f101ce10f686476024898734bb6b36353cc4d41f348514db9004ec0a9d"
-}
-
 # see https://github.com/siderolabs/kubelet/pkgs/container/kubelet
 # see https://www.talos.dev/v1.7/introduction/support-matrix/
 variable "kubernetes_version" {

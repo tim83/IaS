@@ -4,8 +4,8 @@ set -e
 
 control_node=$(echo "var.cluster_vip" | tofu console | jq -r)
 talos_version=$(echo "var.talos_version" | tofu console | jq -r)
-talos_vm_factory_id=$(echo "var.talos_factory_id" | tofu console | jq -r)
-talos_rpi_factory_id=$(echo "var.talos_rpi_factory_id" | tofu console | jq -r)
+talos_vm_factory_id=$(echo "talos_image_factory_schematic.vm.id" | tofu console | jq -r)
+talos_rpi_factory_id=$(echo "talos_image_factory_schematic.rpi.id" | tofu console | jq -r)
 k8s_version=$(echo "var.kubernetes_version" | tofu console | jq -r)
 
 talos_vm_image="factory.talos.dev/nocloud-installer-secureboot/${talos_vm_factory_id}:v${talos_version}"
