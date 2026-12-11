@@ -32,7 +32,7 @@ resource "helm_release" "flux_operator" {
   namespace  = "flux-system"
   repository = "oci://ghcr.io/controlplaneio-fluxcd/charts"
   chart      = "flux-operator"
-  version    = "0.64.1"
+  version    = "0.65.0"
   wait       = true
 
   lifecycle {
